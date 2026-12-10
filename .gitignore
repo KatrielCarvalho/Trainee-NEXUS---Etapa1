@@ -1,1 +1,8 @@
+# Pastas que não devem ir para o git
 **/__pycache__/
+.venv/
+
+# Arquivos a serem ignorados, pois devem estar presentes localmente, para evitar um git desorganizado
+Animacoes/*.mp4
+*.csv
+Plots/*.png
