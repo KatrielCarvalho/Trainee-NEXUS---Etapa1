@@ -35,3 +35,32 @@ def sweep(redeSpins: list[list[int]]) -> None:
 
     for i in range(L2):
         probabilidadeInverte(redeSpins)
+
+def geraConfiguracoes(temperaturas, nAmostras: int, termalizacao: int = 500, intervalo: int = 10):
+    global T
+    redeSpins = criaRedeSpins()
+    configs = np.empty((len(temperaturas) * nAmostras, L2), dtype=np.int8)
+    temps = np.empty(len(temperaturas) * nAmostras)
+    k = 0
+
+    for t in temperaturas:
+        T = t
+        for _ in range(termalizacao):
+            sweep(redeSpins)
+        for _ in range(nAmostras):
+            for _ in range(intervalo):
+                sweep(redeSpins)
+            configs[k] = redeSpins.ravel()
+            temps[k] = t
+            k += 1
+
+    return configs, temps
+
+
+def salvaConfiguracoes(configs, temps, caminho: str = "configs_ising.npz") -> None:
+    np.savez_compressed(caminho, configs=configs, temps=temps, L=L)
+
+
+def carregaConfiguracoes(caminho: str = "configs_ising.npz"):
+    dados = np.load(caminho)
+    return dados["configs"], dados["temps"], int(dados["L"])

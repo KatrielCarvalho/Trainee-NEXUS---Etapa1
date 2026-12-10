@@ -6,4 +6,5 @@
 Animacoes/*.mp4
 Animacoes/*.txt
 *.csv
+*.npz
 Plots/*.png
