@@ -20,7 +20,7 @@ def update(frame):
 # PLOT
 fig, axes = plt.subplots()
 
-img = axes.imshow(redeSpins, cmap="Spectral")
+img = axes.imshow(redeSpins, cmap="Spectral", vmin=-1, vmax=1)
 
 axes.tick_params(
         left=False,
